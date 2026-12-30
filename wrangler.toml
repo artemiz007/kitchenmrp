@@ -1,0 +1,14 @@
+name = "kitchenmrp-api"
+main = "worker/index.mjs"
+compatibility_date = "2026-12-30"
+
+[observability]
+enabled = true
+
+[[durable_objects.bindings]]
+name = "LEDGER"
+class_name = "KitchenLedger"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["KitchenLedger"]

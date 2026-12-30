@@ -8,6 +8,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "build:pages": "tsc --noEmit && vite build --mode pages",
+    "build:cloudflare": "tsc --noEmit && vite build --mode cloudflare",
+    "build:worker": "esbuild worker/index.mjs --bundle --format=esm --outfile=dist-worker/worker.js",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "start": "vite preview --host 127.0.0.1 --port 4173",
     "typecheck": "tsc --noEmit",
@@ -22,12 +24,15 @@
     "xlsx": "^0.18.5"
   },
   "devDependencies": {
+    "@noble/hashes": "^2.5.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "esbuild": "^0.28.2",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
-    "vite": "^8.4.6"
+    "vite": "^8.4.6",
+    "wrangler": "^4.177.0"
   }
 }

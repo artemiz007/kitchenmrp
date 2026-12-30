@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import { createApiHandler } from './server/api.mjs';
+import { createApiHandler } from './server/handler.mjs';
 
 // One API handler shared by the dev server and the preview server.
 const apiHandler = createApiHandler();

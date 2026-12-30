@@ -1,4 +1,3 @@
-import { openDatabase, DEFAULT_DB_PATH } from './db.mjs';
 import { computeEventSnapshot } from './costing.mjs';
 
 const CATEGORIES = ['Meat', 'Produce', 'Dry Goods', 'Dairy', 'Packaging'];
@@ -97,7 +96,7 @@ function fmtQty(value) {
   return qtyFormatter.format(value);
 }
 
-class ApiError extends Error {
+export class ApiError extends Error {
   constructor(status, message) {
     super(message);
     this.status = status;
@@ -686,6 +685,7 @@ function parseSnapshot(event) {
 /* ------------------------------------------------------------------ */
 
 function runInTransaction(db, fn) {
+  if (typeof db.transactionSync === 'function') return db.transactionSync(fn);
   db.exec('BEGIN');
   try {
     const result = fn();
@@ -2711,7 +2711,7 @@ function listAuditLog(db, searchParams) {
 /* HTTP plumbing                                                       */
 /* ------------------------------------------------------------------ */
 
-function sendJson(res, status, payload) {
+export function sendJson(res, status, payload) {
   const body = JSON.stringify(payload);
   res.statusCode = status;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -2743,7 +2743,14 @@ function readJsonBody(req, limit = BODY_LIMIT) {
         return;
       }
       try {
-        resolve(JSON.parse(Buffer.concat(chunks).toString('utf8')));
+        const total = chunks.reduce((sum, chunk) => sum + chunk.length, 0);
+        const merged = new Uint8Array(total);
+        let offset = 0;
+        for (const chunk of chunks) {
+          merged.set(chunk, offset);
+          offset += chunk.length;
+        }
+        resolve(JSON.parse(new TextDecoder().decode(merged)));
       } catch {
         reject(new ApiError(400, 'Request body is not valid JSON.'));
       }
@@ -2752,7 +2759,7 @@ function readJsonBody(req, limit = BODY_LIMIT) {
   });
 }
 
-async function route(db, req, res) {
+export async function route(db, req, res) {
   const url = new URL(req.url ?? '/', 'http://localhost');
   const pathname = url.pathname.replace(/^\/api(?=\/|$)/, '').replace(/\/+$/, '') || '/';
   const method = (req.method ?? 'GET').toUpperCase();
@@ -2950,49 +2957,3 @@ async function route(db, req, res) {
   throw new ApiError(404, 'Not found.');
 }
 
-/**
- * Create a connect-style request handler for the KitchenMRP JSON API.
- * Mounted at /api by Vite (dev + preview), or at any prefix of your choice.
- */
-export function createApiHandler({ dbPath = DEFAULT_DB_PATH, database } = {}) {
-  const db = database ?? openDatabase(dbPath);
-
-  return async function handleApi(req, res) {
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-KitchenMRP-Role');
-    res.setHeader('Access-Control-Max-Age', '86400');
-    if ((req.method ?? '').toUpperCase() === 'OPTIONS') {
-      res.statusCode = 204;
-      res.end();
-      return;
-    }
-    try {
-      await route(db, req, res);
-    } catch (error) {
-      if (res.headersSent) {
-        res.end();
-        return;
-      }
-      if (error instanceof ApiError) {
-        sendJson(res, error.status, { error: error.message });
-        return;
-      }
-      const message = error instanceof Error ? error.message : String(error);
-      if (message.includes('UNIQUE constraint failed')) {
-        sendJson(res, 409, { error: 'A record with this code already exists.' });
-        return;
-      }
-      if (message.includes('FOREIGN KEY constraint failed')) {
-        sendJson(res, 409, { error: 'This record is used by a recipe and cannot be removed.' });
-        return;
-      }
-      if (message.includes('CHECK constraint failed')) {
-        sendJson(res, 400, { error: 'A value is outside the allowed range.' });
-        return;
-      }
-      console.error('[KitchenMRP API]', error);
-      sendJson(res, 500, { error: 'Something went wrong on the server. Try again.' });
-    }
-  };
-}
