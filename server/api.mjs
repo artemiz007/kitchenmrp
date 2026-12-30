@@ -2958,6 +2958,15 @@ export function createApiHandler({ dbPath = DEFAULT_DB_PATH, database } = {}) {
   const db = database ?? openDatabase(dbPath);
 
   return async function handleApi(req, res) {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-KitchenMRP-Role');
+    res.setHeader('Access-Control-Max-Age', '86400');
+    if ((req.method ?? '').toUpperCase() === 'OPTIONS') {
+      res.statusCode = 204;
+      res.end();
+      return;
+    }
     try {
       await route(db, req, res);
     } catch (error) {

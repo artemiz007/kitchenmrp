@@ -20,6 +20,10 @@ import type {
 
 export const ROLE_STORAGE_KEY = 'kitchenmrp.role';
 
+// Optional API origin for static hosting (for example GitHub Pages).
+// Local dev and preview leave this empty and use same-origin /api.
+const API_BASE = ((import.meta.env.VITE_API_BASE as string | undefined) ?? '').replace(/\/+$/, '');
+
 function storedRoleHeader(): Record<string, string> {
   try {
     const role = window.localStorage.getItem(ROLE_STORAGE_KEY);
@@ -32,7 +36,7 @@ function storedRoleHeader(): Record<string, string> {
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(`/api${path}`, {
+    response = await fetch(`${API_BASE}/api${path}`, {
       ...init,
       headers: {
         ...(init?.body ? { 'Content-Type': 'application/json' } : {}),
