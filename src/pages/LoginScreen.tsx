@@ -14,12 +14,12 @@ const ROLE_ICONS: Record<RoleKey, typeof ShieldCheck> = {
 
 export default function LoginScreen({ onSelect }: LoginScreenProps) {
   return (
-    <div className="min-h-screen bg-pine-900 text-white">
+    <div className="min-h-[calc(100dvh/var(--pz,1))] bg-pine-900 text-white">
       <div
         className="relative"
         style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.055) 1px, transparent 1px)', backgroundSize: '22px 22px' }}
       >
-        <div className="mx-auto grid min-h-screen w-full max-w-6xl items-center gap-10 px-5 py-10 sm:px-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:py-14">
+        <div className="mx-auto grid min-h-[calc(100dvh/var(--pz,1))] w-full max-w-6xl items-center gap-10 px-5 py-10 sm:px-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:py-14">
           <div>
             <div className="flex items-center gap-2.5">
               <span className="grid h-11 w-11 place-items-center rounded-xl bg-saffron text-pine-950 shadow-[0_6px_16px_-6px_rgba(224,155,18,0.8)]">

@@ -349,7 +349,7 @@ export default function MaterialsPage({ data, onChanged, role }: MaterialsPagePr
         </div>
 
         {/* Table */}
-        <div className="scroll-slim max-h-[calc(100dvh-12rem)] overflow-auto">
+        <div className="scroll-slim max-h-[calc(100dvh/var(--pz,1)_-_12rem)] overflow-auto">
           <table className="w-full min-w-[1120px] border-collapse text-left">
             <caption className="sr-only">Raw materials, stock levels and reorder thresholds</caption>
             <thead>

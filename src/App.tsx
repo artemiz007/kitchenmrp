@@ -369,7 +369,7 @@ export default function App() {
 
   if (loading && !data) {
     return (
-      <div className="grid min-h-screen place-items-center bg-paper px-6">
+      <div className="grid min-h-[calc(100dvh/var(--pz,1))] place-items-center bg-paper px-6">
         <div className="flex flex-col items-center gap-4 text-center">
           <span className="grid h-10 w-10 place-items-center rounded bg-pine-900 text-white">
             <ChefHat className="h-5 w-5" />
@@ -388,7 +388,7 @@ export default function App() {
 
   if (!data) {
     return (
-      <div className="grid min-h-screen place-items-center bg-paper px-6">
+      <div className="grid min-h-[calc(100dvh/var(--pz,1))] place-items-center bg-paper px-6">
         <div className="card w-full max-w-md p-6 text-center">
           <span className="mx-auto grid h-11 w-11 place-items-center rounded bg-tomato-soft text-tomato">
             <CircleExclamationPoint className="h-5 w-5" />
@@ -409,7 +409,7 @@ export default function App() {
 
   return (
     <HoverHintsProvider enabled={hintsOn} setEnabled={updateHoverHints}>
-      <div className="screen-only min-h-screen bg-paper">
+      <div className="screen-only min-h-[calc(100dvh/var(--pz,1))] bg-paper">
         <TopBar
           data={data}
           role={role}
@@ -424,7 +424,7 @@ export default function App() {
           onSwitchRole={switchRole}
         />
 
-        <div className="flex min-h-[calc(100dvh-3rem)] min-w-0">
+        <div className="flex min-h-[calc(100dvh/var(--pz,1)_-_3rem)] min-w-0">
           <Sidebar
             groups={sidebarGroups}
             activeId={view}
@@ -532,7 +532,7 @@ export default function App() {
               if (event.target === event.currentTarget) setMoreOpen(false);
             }}
           >
-            <div role="dialog" aria-modal="true" aria-label="More screens" className="drawer-sheet flex max-h-[85dvh] w-full flex-col rounded-t-xl border-t border-line bg-white pb-[env(safe-area-inset-bottom)]">
+            <div role="dialog" aria-modal="true" aria-label="More screens" className="drawer-sheet flex max-h-[calc(85dvh/var(--pz,1))] w-full flex-col rounded-t-xl border-t border-line bg-white pb-[env(safe-area-inset-bottom)]">
               <div className="flex shrink-0 items-center justify-between border-b border-line bg-[#eef2f6] px-4 py-3">
                 <div className="min-w-0">
                   <p className="text-[14px] font-semibold text-ink">All screens</p>

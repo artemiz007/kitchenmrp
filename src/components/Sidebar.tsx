@@ -129,7 +129,7 @@ export default function Sidebar({
     <>
       {/* Rail (desktop + tablet) */}
       <aside
-        className="sticky top-12 hidden h-[calc(100dvh-3rem)] shrink-0 flex-col border-r border-line bg-white md:flex"
+        className="sticky top-12 hidden h-[calc(100dvh/var(--pz,1)_-_3rem)] shrink-0 flex-col border-r border-line bg-white md:flex"
         style={{ width: iconOnly ? 60 : 220 }}
         data-collapsed={iconOnly ? 'true' : 'false'}
       >

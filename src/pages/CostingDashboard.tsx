@@ -992,7 +992,7 @@ export default function CostingDashboard({ data, onNavigate, role, actorName }: 
                   </div>
                 </div>
               ) : (
-              <div className="scroll-slim max-h-[calc(100dvh-11.5rem)] overflow-auto" data-tour="cost-table">
+              <div className="scroll-slim max-h-[calc(100dvh/var(--pz,1)_-_11.5rem)] overflow-auto" data-tour="cost-table">
                 <table className="w-full border-collapse text-left" aria-label="Cost and procurement breakdown by item">
                   <thead>
                     <tr className="border-b border-line bg-[#eef2f6]">

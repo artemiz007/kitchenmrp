@@ -57,7 +57,7 @@ export function Modal({ title, subtitle, onClose, children, footer, widthClass =
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={`flex max-h-[93vh] w-full ${widthClass} flex-col overflow-hidden rounded-t-xl border border-line bg-white shadow-pop sm:rounded-lg`}
+        className={`flex max-h-[calc(93dvh/var(--pz,1))] w-full ${widthClass} flex-col overflow-hidden rounded-t-xl border border-line bg-white shadow-pop sm:rounded-lg`}
       >
         <div className="flex items-start justify-between gap-4 border-b border-line bg-[#eef2f6] px-5 py-3.5 sm:px-6">
           <div className="min-w-0">
@@ -103,7 +103,7 @@ export function Drawer({ title, subtitle, onClose, children, footer, widthClass 
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={`drawer-sheet sm:drawer-panel flex h-[94dvh] w-full flex-col overflow-hidden rounded-t-xl border border-line bg-white shadow-pop sm:h-full sm:rounded-none sm:border-t-0 sm:border-r-0 sm:border-b-0 ${widthClass}`}
+        className={`drawer-sheet sm:drawer-panel flex h-[calc(94dvh/var(--pz,1))] w-full flex-col overflow-hidden rounded-t-xl border border-line bg-white shadow-pop sm:h-full sm:rounded-none sm:border-t-0 sm:border-r-0 sm:border-b-0 ${widthClass}`}
       >
         <div className="flex shrink-0 items-start justify-between gap-3 border-b border-line bg-[#eef2f6] px-4 py-3 sm:px-5">
           <div className="min-w-0">

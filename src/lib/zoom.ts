@@ -22,5 +22,8 @@ export function storeZoom(scale: number): void {
 }
 
 export function applyZoom(scale: number): void {
-  document.documentElement.style.setProperty('zoom', String(scale));
+  const root = document.documentElement;
+  root.style.setProperty('zoom', String(scale));
+  /* Layout helpers divide viewport units by this so full-screen panels still fit. */
+  root.style.setProperty('--pz', String(scale));
 }

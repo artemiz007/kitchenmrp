@@ -228,7 +228,7 @@ export default function TopBar({
       </button>
 
       {/* Active plant / event context */}
-      <div className="hidden min-w-0 items-center gap-1.5 border-l border-line pl-3 text-[11.5px] whitespace-nowrap text-ink-soft @min-[1248px]/topbar:flex">
+      <div className="hidden min-w-0 items-center gap-1.5 border-l border-line pl-3 text-[11.5px] whitespace-nowrap text-ink-soft @min-[1360px]/topbar:flex">
         <Building2 className="h-3.5 w-3.5 shrink-0 text-ink-faint" aria-hidden="true" />
         <span className="font-medium">Intercat Central Kitchen</span>
         {activeEvent && (
@@ -318,7 +318,7 @@ export default function TopBar({
           <div
             id="global-search-results"
             role="listbox"
-            className="scroll-slim absolute top-full right-0 left-0 z-50 mt-1.5 max-h-[60vh] overflow-y-auto rounded-lg border border-line bg-white p-1 shadow-pop"
+            className="scroll-slim absolute top-full right-0 left-0 z-50 mt-1.5 max-h-[calc(60dvh/var(--pz,1))] overflow-y-auto rounded-lg border border-line bg-white p-1 shadow-pop"
           >
             {results.length === 0 ? (
               <p className="px-2.5 py-3 text-xs text-ink-faint">No matches for “{query}”. Try an item code or dish name.</p>
