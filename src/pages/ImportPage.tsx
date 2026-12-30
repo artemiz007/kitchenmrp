@@ -769,7 +769,7 @@ export function ImportPage({ onChanged }: ImportPageProps) {
         <div className="mt-5 border-t border-line pt-5">
           <p className="field-label">2. Download the template or upload your file</p>
           <div className="mt-2 flex flex-wrap items-center gap-2">
-            <button type="button" className="btn btn-secondary" onClick={() => downloadTemplate(importType)}>
+            <button type="button" className="btn btn-secondary max-w-full whitespace-normal" onClick={() => downloadTemplate(importType)}>
               <Download className="h-4 w-4" />
               Download Sample .xlsx Template
             </button>

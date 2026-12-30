@@ -1776,7 +1776,7 @@ export default function EventPlannerPage({ data, onChanged, onNavigate, role }: 
       {/* Mobile sticky action bar (sits above the bottom tab bar) */}
       {activePlan && (
         <div
-          className="fixed inset-x-0 bottom-[calc(56px+env(safe-area-inset-bottom))] z-30 flex items-center gap-2 border-t border-line bg-white px-3 py-2 shadow-[0_-2px_8px_rgba(15,23,42,0.10)] md:hidden"
+          className="fixed inset-x-0 bottom-[calc(56px+env(safe-area-inset-bottom))] z-30 flex flex-wrap items-center gap-2 border-t border-line bg-white px-3 py-2 shadow-[0_-2px_8px_rgba(15,23,42,0.10)] md:hidden"
           role="region"
           aria-label="Event actions"
         >

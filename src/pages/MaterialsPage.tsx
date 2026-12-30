@@ -279,7 +279,7 @@ export default function MaterialsPage({ data, onChanged, role }: MaterialsPagePr
               Active only
             </label>
           </div>
-          <div className="flex items-center justify-between gap-3 xl:justify-end">
+          <div className="flex flex-wrap items-center justify-between gap-3 xl:justify-end">
             <span className="text-xs whitespace-nowrap text-ink-soft">
               Showing <span className="font-bold text-ink tabular-nums">{fmtInt(filtered.length)}</span> of{' '}
               <span className="font-bold text-ink tabular-nums">{fmtInt(materials.length)}</span>

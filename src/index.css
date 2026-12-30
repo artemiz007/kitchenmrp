@@ -275,6 +275,10 @@
     overflow: visible !important;
     font-variant-numeric: tabular-nums;
   }
+  /* Page zoom from the top bar must not change the printed sheet. */
+  html {
+    zoom: 1 !important;
+  }
   .screen-only {
     display: none !important;
   }

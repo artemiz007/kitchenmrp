@@ -279,7 +279,7 @@ export default function CostingDashboard({ data, onNavigate, role, actorName }: 
       {/* Control deck: dish picker + tray scaling */}
       <section className="card p-4 sm:p-5" aria-label="Dish and tray selection">
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-7">
-          <div>
+          <div className="min-w-0">
             <label className="field-label" htmlFor="dish-picker-button">
               Dish
             </label>
@@ -388,8 +388,8 @@ export default function CostingDashboard({ data, onNavigate, role, actorName }: 
             </div>
           </div>
 
-          <div>
-            <label className="field-label inline-flex items-center gap-1.5" htmlFor="tray-count">
+          <div className="min-w-0">
+            <label className="field-label inline-flex flex-wrap items-center gap-1.5" htmlFor="tray-count">
               Number of serving trays
               <InfoTooltip
                 label="About tray count"
@@ -432,7 +432,7 @@ export default function CostingDashboard({ data, onNavigate, role, actorName }: 
                 </button>
               </div>
               <span className="text-xs font-semibold text-ink-soft">trays</span>
-              <div className="ml-auto flex items-center gap-1.5">
+              <div className="ml-auto flex min-w-0 flex-wrap items-center gap-1.5">
                 <span className="hidden text-[11px] font-medium text-ink-faint sm:inline">Quick set</span>
                 {QUICK_TRAYS.map((count) => {
                   const active = traysValid && traysValue === count;
@@ -531,7 +531,7 @@ export default function CostingDashboard({ data, onNavigate, role, actorName }: 
       <section className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4" aria-label="Costing summary">
         {/* Cost per tray */}
         <article className="card min-w-0 p-3.5 sm:p-5">
-          <div className="flex items-start justify-between gap-2">
+          <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-1">
             <p className="eyebrow">
               <InfoTooltip text="Total food cost of one tray: each ingredient's gross quantity × unit price (sub-recipes expanded), live from the current ledger. Add a selling price to see gross profit.">
                 Cost Per Tray (AED)
@@ -565,7 +565,7 @@ export default function CostingDashboard({ data, onNavigate, role, actorName }: 
 
         {/* Total batch cost */}
         <article className="card min-w-0 p-3.5 sm:p-5">
-          <div className="flex items-start justify-between gap-2">
+          <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-1">
             <p className="eyebrow">Total Batch Cost (AED)</p>
             <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-paper text-ink-soft">
               <Layers className="h-4 w-4" />
@@ -592,7 +592,7 @@ export default function CostingDashboard({ data, onNavigate, role, actorName }: 
 
         {/* Food cost % vs target */}
         <article className={`card min-w-0 p-3.5 sm:p-5 ${overTarget ? 'border-tomato-line bg-tomato-soft/75' : ''}`}>
-          <div className="flex items-start justify-between gap-2">
+          <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-1">
             <p className={`eyebrow ${overTarget ? 'text-tomato-dark' : ''}`}>Food Cost % vs. Target</p>
             {costing && foodCostPct !== null && (
               <InfoTooltip text="Food cost % = Cost Per Tray ÷ selling price. A red 'Over target' badge means the dish costs more than its target percentage; adjust the portion or the selling price.">
@@ -657,7 +657,7 @@ export default function CostingDashboard({ data, onNavigate, role, actorName }: 
 
         {/* Items requiring reorder */}
         <article className="card min-w-0 p-3.5 sm:p-5">
-          <div className="flex items-start justify-between gap-2">
+          <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-1">
             <p className="eyebrow">Items Requiring Reorder</p>
             {costing ? (
               reorderItems > 0 ? (
@@ -849,7 +849,7 @@ export default function CostingDashboard({ data, onNavigate, role, actorName }: 
                     if (row.kind === 'subrecipe') {
                       return (
                         <article key={row.key} className="min-w-0 border-l-2 border-harbor/50 bg-[#f2f5fa] px-4 py-3">
-                          <div className="flex items-start justify-between gap-2">
+                          <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-1">
                             <div className="min-w-0">
                               <div className="flex flex-wrap items-center gap-1.5">
                                 <span className="code-chip">{row.itemCode}</span>

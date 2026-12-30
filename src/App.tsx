@@ -16,15 +16,18 @@ import {
   RefreshCw,
   ScrollText,
   X,
+  ZoomIn,
 } from 'lucide-react';
 import { HoverHintsProvider, readHoverHints, storeHoverHints } from './components/InfoTooltip';
 import Sidebar, { type SidebarGroup } from './components/Sidebar';
 import TopBar from './components/TopBar';
 import PrintSheet from './components/PrintSheet';
+import ZoomControl from './components/ZoomControl';
 import { api, errorMessage } from './lib/api';
 import { TOUR_STEPS } from './lib/helpContent';
 import { actorFor, can, readStoredRole, storeRole, type Permission } from './lib/roles';
 import type { BootstrapData, RoleKey } from './lib/types';
+import { applyZoom, readZoom, storeZoom } from './lib/zoom';
 import { AuditLogPage } from './pages/AuditLogPage';
 import CostingDashboard from './pages/CostingDashboard';
 import EventPlannerPage from './pages/EventPlannerPage';
@@ -169,8 +172,14 @@ export default function App() {
   const [hintsOn, setHintsOn] = useState<boolean>(() => readHoverHints());
   const [tourStep, setTourStep] = useState<number | null>(null);
   const [railCollapsed, setRailCollapsed] = useState<boolean>(() => readRailCollapsed());
+  const [zoom, setZoom] = useState<number>(() => readZoom());
   const [moreOpen, setMoreOpen] = useState(false);
   const toastTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    applyZoom(zoom);
+    storeZoom(zoom);
+  }, [zoom]);
 
   const updateHoverHints = useCallback((next: boolean) => {
     setHintsOn(next);
@@ -408,6 +417,8 @@ export default function App() {
           roleLabel={actor.role}
           hintsOn={hintsOn}
           onToggleHints={() => updateHoverHints(!hintsOn)}
+          zoom={zoom}
+          onZoomChange={setZoom}
           pages={visibleNav.map((item) => ({ id: item.id, label: item.label }))}
           onNavigate={(id) => navigate(id as View)}
           onSwitchRole={switchRole}
@@ -430,7 +441,7 @@ export default function App() {
             <main className="mx-auto w-full max-w-[1680px] min-w-0 px-4 pt-4 pb-28 sm:px-6 sm:pt-5 md:pb-10 lg:px-8">
               <header className="mb-4 flex flex-wrap items-end justify-between gap-3 border-b border-line pb-3.5">
                 <div className="min-w-0">
-                  <p className="eyebrow flex items-center gap-1.5">
+                  <p className="eyebrow flex flex-wrap items-center gap-1.5">
                     <span>Intercat Hospitality</span>
                     <span className="text-line-strong">/</span>
                     <span>{activeMeta.group}</span>
@@ -554,6 +565,13 @@ export default function App() {
                   })}
                 </div>
                 <div className="mt-3 flex items-center justify-between gap-3 rounded-md border border-line bg-paper px-3 py-2.5">
+                  <span className="flex items-center gap-2 text-[12.5px] font-medium text-ink">
+                    <ZoomIn className="h-4 w-4 text-ink-faint" />
+                    Page zoom
+                  </span>
+                  <ZoomControl scale={zoom} onChange={setZoom} />
+                </div>
+                <div className="mt-2 flex items-center justify-between gap-3 rounded-md border border-line bg-paper px-3 py-2.5">
                   <span className="flex items-center gap-2 text-[12.5px] font-medium text-ink">
                     <Info className="h-4 w-4 text-ink-faint" />
                     Hover Hints: {hintsOn ? 'On' : 'Off'}

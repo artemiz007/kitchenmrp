@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import type { BootstrapData, RoleKey } from '../lib/types';
 import { fmtDate } from '../lib/format';
+import ZoomControl from './ZoomControl';
 
 interface TopBarProps {
   data: BootstrapData;
@@ -24,6 +25,8 @@ interface TopBarProps {
   roleLabel: string;
   hintsOn: boolean;
   onToggleHints: () => void;
+  zoom: number;
+  onZoomChange: (next: number) => void;
   pages: { id: string; label: string }[];
   onNavigate: (id: string) => void;
   onSwitchRole: () => void;
@@ -61,6 +64,8 @@ export default function TopBar({
   roleLabel,
   hintsOn,
   onToggleHints,
+  zoom,
+  onZoomChange,
   pages,
   onNavigate,
   onSwitchRole,
@@ -198,7 +203,10 @@ export default function TopBar({
     .join('');
 
   return (
-    <header className="sticky top-0 z-40 flex h-12 items-center gap-2 border-b border-line bg-white px-2.5 sm:gap-3 sm:px-4">
+    /* Container queries measure the content box (viewport minus header padding), so a viewport
+       breakpoint maps to a ~20–32px smaller value here. This keeps the bar correct under page zoom,
+       where the layout is narrower than the viewport. */
+    <header className="@container/topbar sticky top-0 z-40 flex h-12 items-center gap-2 border-b border-line bg-white px-2.5 sm:gap-3 sm:px-4">
       {/* App mark */}
       <button
         type="button"
@@ -209,18 +217,18 @@ export default function TopBar({
         <span className="grid h-7 w-7 shrink-0 place-items-center rounded bg-pine-900 text-white">
           <ChefHat className="h-4 w-4" strokeWidth={2.2} />
         </span>
-        <span className="hidden items-baseline gap-1.5 leading-none min-[430px]:flex">
+        <span className="hidden items-baseline gap-1.5 leading-none @min-[410px]/topbar:flex">
           <span className="font-display text-[15px] font-bold tracking-tight whitespace-nowrap text-ink">
             Kitchen<span className="text-harbor">MRP</span>
           </span>
-          <span className="hidden text-[11px] font-medium whitespace-nowrap text-ink-faint lg:inline">
+          <span className="hidden text-[11px] font-medium whitespace-nowrap text-ink-faint @min-[992px]/topbar:inline">
             <span className="mr-1.5 text-line-strong">·</span>Intercat Hospitality
           </span>
         </span>
       </button>
 
       {/* Active plant / event context */}
-      <div className="hidden min-w-0 items-center gap-1.5 border-l border-line pl-3 text-[11.5px] whitespace-nowrap text-ink-soft xl:flex">
+      <div className="hidden min-w-0 items-center gap-1.5 border-l border-line pl-3 text-[11.5px] whitespace-nowrap text-ink-soft @min-[1248px]/topbar:flex">
         <Building2 className="h-3.5 w-3.5 shrink-0 text-ink-faint" aria-hidden="true" />
         <span className="font-medium">Intercat Central Kitchen</span>
         {activeEvent && (
@@ -233,8 +241,8 @@ export default function TopBar({
         )}
       </div>
 
-      {/* Mobile quick Dish / Event selector */}
-      <div className="min-w-0 flex-1 md:hidden">
+      {/* Quick Dish / Event selector — shown when the bar is too narrow for search */}
+      <div className="min-w-0 flex-1 @min-[736px]/topbar:hidden">
         <select
           aria-label="Quick jump to dish or event"
           className="field-input h-9 min-w-0 truncate py-1 pr-6 pl-2 text-[13px] font-medium"
@@ -268,7 +276,7 @@ export default function TopBar({
       </div>
 
       {/* Global search (tablet + desktop) */}
-      <div ref={searchWrapRef} className="relative hidden min-w-0 flex-1 md:block md:max-w-[320px] lg:max-w-[360px] xl:max-w-[420px]">
+      <div ref={searchWrapRef} className="relative hidden min-w-0 flex-1 @min-[736px]/topbar:block md:max-w-[320px] lg:max-w-[360px] xl:max-w-[420px]">
         <Search className="pointer-events-none absolute top-1/2 left-2.5 h-4 w-4 -translate-y-1/2 text-ink-faint" aria-hidden="true" />
         <input
           ref={searchRef}
@@ -347,13 +355,17 @@ export default function TopBar({
 
       {/* Right cluster */}
       <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <span className="hidden @min-[608px]/topbar:inline-flex">
+          <ZoomControl scale={zoom} onChange={onZoomChange} />
+        </span>
+
         <button
           type="button"
           role="switch"
           aria-checked={hintsOn}
           title="Show or hide the hover pop-up notes across the app. The Help tab stays available."
           onClick={onToggleHints}
-          className="hidden h-8 items-center gap-1.5 rounded-md border border-line bg-white px-2 text-[11.5px] font-semibold whitespace-nowrap text-ink-soft transition hover:border-line-strong hover:text-ink lg:inline-flex"
+          className="hidden h-8 items-center gap-1.5 rounded-md border border-line bg-white px-2 text-[11.5px] font-semibold whitespace-nowrap text-ink-soft transition hover:border-line-strong hover:text-ink @min-[900px]/topbar:inline-flex"
         >
           <Info className="h-3.5 w-3.5" aria-hidden="true" />
           Hover Hints

@@ -90,7 +90,7 @@ export default function HelpPage({ role, onNavigate, onStartTour }: HelpPageProp
               Step-by-step guides by role
             </h2>
           </div>
-          <div className="inline-flex rounded-xl border border-line bg-paper p-1" role="tablist" aria-label="Choose a role">
+          <div className="inline-flex max-w-full flex-wrap rounded-xl border border-line bg-paper p-1" role="tablist" aria-label="Choose a role">
             {ROLE_TUTORIALS.map((item) => {
               const active = item.role === tutorialRole;
               return (
