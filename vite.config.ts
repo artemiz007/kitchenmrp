@@ -19,6 +19,6 @@ const kitchenApi = {
 export default defineConfig(({ mode }) => ({
   base: mode === 'pages' ? '/kitchenmrp/' : '/',
   plugins: [react(), tailwindcss(), kitchenApi],
-  server: { host: '127.0.0.1', port: 5173, strictPort: true },
-  preview: { host: '127.0.0.1', port: 4173, strictPort: true, allowedHosts: true },
+  server: { host: '127.0.0.1', port: 5173, strictPort: true, cors: { origin: true } },
+  preview: { host: '127.0.0.1', port: 4173, strictPort: true, allowedHosts: true, cors: { origin: true } },
 }));
